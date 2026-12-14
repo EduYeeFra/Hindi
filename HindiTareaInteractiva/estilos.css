@@ -1,0 +1,136 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e9e9e9;
+}
+
+header {
+    background-color: #304b42;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+#controles {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #ffffff;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #cccccc;
+}
+
+#reproductor {
+    width: 350px;
+    max-width: 100%;
+}
+
+#estado {
+    font-size: 14px;
+    margin: 5px;
+}
+
+#documento {
+    padding: 15px;
+}
+
+.pagina {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 25px;
+    background-color: white;
+    box-shadow: 0 2px 8px #00000030;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.altavoz {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border: 1px solid #304b42;
+    border-radius: 50%;
+    background-color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.altavoz:hover {
+    background-color: #c9dfd3;
+}
+
+.altavoz:active {
+    background-color: #91baa5;
+}
+
+
+/* Ocultar el reproductor */
+#controles {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: min(300px, 75vw);
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #00000030;
+    z-index: 100;
+}
+
+/* Contenedor del altavoz y reproductor */
+.grupo-audio {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.grupo-audio .altavoz {
+    position: static;
+    transform: none;
+    display: block;
+}
+
+/* Mostrar reproductor al pasar el cursor */
+.grupo-audio:hover #controles,
+.grupo-audio:focus-within #controles {
+    display: block;
+}
+
+/* Mantener el reproductor sobre otros elementos */
+.grupo-audio:hover,
+.grupo-audio:focus-within {
+    z-index: 100;
+}
+
+/* Evitar que sobresalga por la derecha */
+.grupo-audio.derecha #controles {
+    left: auto;
+    right: 0;
+}
+
+#reproductor {
+    width: 100%;
+}
+
+#estado {
+    font-size: 12px;
+    text-align: center;
+}
